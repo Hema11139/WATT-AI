@@ -10,7 +10,7 @@ import {
   forecastBill,
 } from "./aiService";
 import SavingsTracker from "./SavingsTracker";
-const BILLS_API_URL = "http://localhost:5001/api/bills";
+const BILLS_API_URL = "http://watt-ai-backend.onrender.com/api/bills";
 
 function StatCard({ title, value, detail, icon }) {
   return (

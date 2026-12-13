@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "./Monitoring.css";
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "http://watt-ai-backend.onrender.com/api";
 
 function Monitoring() {
   const [mode, setMode] = useState("actual");

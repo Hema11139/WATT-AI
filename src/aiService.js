@@ -1,6 +1,7 @@
 
 const API_BASE_URL = (
-  import.meta.env.VITE_AI_API_URL || "http://127.0.0.1:8001"
+  import.meta.env.VITE_AI_API_URL ||
+  "https://watt-ai-ml-api.onrender.com"
 ).replace(/\/$/, "");
 
 async function callAI(endpoint, data) {

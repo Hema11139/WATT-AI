@@ -1,5 +1,7 @@
 
-const API_BASE_URL = "http://127.0.0.1:8001";
+const API_BASE_URL = (
+  import.meta.env.VITE_AI_API_URL || "http://127.0.0.1:8001"
+).replace(/\/$/, "");
 
 async function callAI(endpoint, data) {
   try {

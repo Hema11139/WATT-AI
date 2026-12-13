@@ -1,0 +1,68 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int               @id @default(autoincrement())
+  name          String
+  email         String            @unique
+  password      String
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  appliances    Appliance[]
+  bills         ElectricityBill[]
+  meterReadings MeterReading[]
+  savingsTracker SavingsTracker?
+}
+
+model Appliance {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  wattage     Float
+  hoursPerDay Float
+  quantity    Int      @default(1)
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ElectricityBill {
+  id        Int      @id @default(autoincrement())
+  month     String
+  units     Float
+  amount    Float
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model MeterReading {
+  id              Int      @id @default(autoincrement())
+  previousReading Float
+  currentReading  Float
+  units           Float
+  rate            Float
+  amount          Float
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+}
+
+model SavingsTracker {
+  id          Int      @id @default(autoincrement())
+  unitsSaved  Float    @default(10)
+  monthlyGoal Float    @default(30)
+  rate        Float    @default(7)
+  userId      Int      @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

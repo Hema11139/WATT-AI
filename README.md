@@ -1,16 +1,57 @@
-# React + Vite
+# ⚡ WATT AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### AI-Powered Smart Household Energy Intelligence System
 
-Currently, two official plugins are available:
+WATT AI is an intelligent household energy management platform designed to monitor, analyze, predict, and optimize electricity consumption using Artificial Intelligence and Machine Learning.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Project Overview
 
-## React Compiler
+WATT AI helps households understand their electricity usage, estimate monthly electricity bills, identify unusual consumption patterns, and discover opportunities to save energy.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The platform uses manual inputs and simulated readings. It does not require physical hardware or direct electricity meter connectivity.
 
-## Expanding the ESLint configuration
+## ✨ Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Energy Consumption Analysis** – Calculate daily and monthly electricity consumption.
+- **AI Energy Prediction** – Predict future energy usage.
+- **Appliance Analysis** – Analyze appliance-wise electricity consumption.
+- **AI Recommendations** – Suggest practical energy-saving actions.
+- **Anomaly Detection** – Identify unusual electricity consumption patterns.
+- **Electricity Bill Forecasting** – Estimate future electricity bills.
+- **AI Energy Assistant** – Answer questions about energy usage.
+- **Savings Tracker** – Track energy and estimated money savings.
+- **Energy Monitoring** – Enter manual meter readings or use simulation mode.
+
+## 🧠 Technologies Used
+
+- Frontend: React.js, Vite
+- Backend: Node.js, Express.js
+- Database: SQLite, Prisma ORM
+- AI/ML: Python, FastAPI, Scikit-learn
+- Data Visualization: Recharts
+- Icons: Lucide React
+
+## 🏗️ System Architecture
+
+React Frontend → Node.js Backend → SQLite Database
+
+React Frontend → Python FastAPI → Machine Learning Models
+
+## ⚡ Monitoring Modes
+
+- **Actual Meter Mode:** Users manually enter previous and current electricity meter readings.
+- **Simulation Mode:** The application generates illustrative sample readings for demonstration.
+
+## 🎯 Project Objective
+
+To develop an AI-powered household energy intelligence platform that helps users understand electricity consumption, forecast bills, detect unusual usage, and make informed energy-saving decisions.
+
+## 👩‍💻 Project Status
+
+Academic Project – BCA
+
+**WATT AI | Smart Household Energy Intelligence**
+
+---
+
+*Note: Predictions and simulated readings are estimates for demonstration and educational purposes.*

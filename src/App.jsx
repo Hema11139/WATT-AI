@@ -9,8 +9,9 @@ import {
   detectAnomalies,
   forecastBill,
 } from "./aiService";
+import Monitoring from "./Monitoring";
 import SavingsTracker from "./SavingsTracker";
-const BILLS_API_URL = "http://watt-ai-backend.onrender.com/api/bills";
+const BILLS_API_URL = "https://watt-ai-backend.onrender.com/api/bills";
 
 function StatCard({ title, value, detail, icon }) {
   return (

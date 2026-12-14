@@ -11,6 +11,7 @@ import {
 } from "./aiService";
 import Monitoring from "./Monitoring";
 import SavingsTracker from "./SavingsTracker";
+
 const BILLS_API_URL = "https://watt-ai-backend.onrender.com/api/bills";
 
 function StatCard({ title, value, detail, icon }) {
@@ -25,6 +26,8 @@ function StatCard({ title, value, detail, icon }) {
 }
 
 function App() {
+  const [showMonitoring, setShowMonitoring] = useState(false);
+
   const [appliances] = useState([
     { id: 1, name: "Air Conditioner", category: "Cooling", wattage: 1500, hoursPerDay: 8, quantity: 1 },
     { id: 2, name: "Refrigerator", category: "Kitchen", wattage: 200, hoursPerDay: 10, quantity: 1 },
@@ -133,7 +136,7 @@ function App() {
     [actualBills]
   );
 
-  // Save a household bill in SQLite through the backend
+  // Save a household bill in the backend database
   const handleAddBill = async () => {
     setBillEntryError("");
     setForecastError("");
@@ -182,7 +185,6 @@ function App() {
       setBillAmount("");
       setBillForecast(null);
       setForecastError("");
-
       setBillEntryError("");
     } catch (error) {
       setBillEntryError(error.message || "Unable to save household bill.");
@@ -191,7 +193,7 @@ function App() {
     }
   };
 
-  // Delete a household bill from SQLite
+  // Delete a household bill
   const handleDeleteBill = async (id) => {
     setBillEntryError("");
     setDeletingBillId(id);
@@ -307,7 +309,7 @@ function App() {
     }
   };
 
-  // AI Bill Forecasting using database records
+  // AI Bill Forecasting
   const handleBillForecast = async () => {
     setForecastError("");
     setBillForecast(null);
@@ -325,7 +327,9 @@ function App() {
       const result = await forecastBill({
         monthly_bills: sortedBills.map((bill) => Number(bill.amount)),
       });
+
       console.log("WATT AI BILL FORECAST RESULT:", result);
+
       if (!result.success || !result.bill_forecast) {
         throw new Error("Invalid AI bill forecast response.");
       }
@@ -364,8 +368,34 @@ function App() {
       ? highestAI
       : highestAI?.appliance || highestAI?.name || "Not available";
 
+  // Keep this conditional AFTER all hooks.
+  if (showMonitoring) {
+    return <Monitoring />;
+  }
+
   return (
     <div className="dashboard-content">
+
+      {/* REAL-TIME ENERGY MONITORING BUTTON */}
+      <section className="panel">
+        <button
+          onClick={() => setShowMonitoring(true)}
+          style={{
+            margin: "10px 0",
+            padding: "14px 22px",
+            background: "#2563eb",
+            color: "white",
+            border: "none",
+            borderRadius: "10px",
+            cursor: "pointer",
+            fontWeight: "bold",
+            fontSize: "15px",
+          }}
+        >
+          ⚡ Open Real-Time Energy Monitoring
+        </button>
+        <p>Monitor manual meter readings or explore simulated energy usage.</p>
+      </section>
 
       {/* ENERGY CONSUMPTION ANALYSIS */}
       <section className="panel">
@@ -537,6 +567,7 @@ function App() {
           <p style={{ marginTop: 15 }}>Click the button to generate personalized AI energy-saving recommendations.</p>
         )}
       </section>
+
       <SavingsTracker />
 
       {/* AI ENERGY ANOMALY DETECTION */}
@@ -639,7 +670,7 @@ function App() {
           {billsLoading ? (
             <p style={{ marginTop: 15 }}>Loading your saved household bills...</p>
           ) : sortedBills.length === 0 ? (
-            <p style={{ marginTop: 15 }}>No household bills saved yet. Add your first actual bill above.</p>
+            <p style={{ marginTop: 15 }}>No household bills saved yet. Add your first bill above.</p>
           ) : (
             <div className="appliance-list" style={{ marginTop: 15 }}>
               {sortedBills.map((bill) => (
@@ -724,49 +755,19 @@ function App() {
           </div>
         )}
       </section>
-  {/* AI ENERGY ASSISTANT */}
-<section className="panel">
-  <EnergyAssistant
-    energyContext={{
-      monthly_consumption_kwh: totalDailyUnits * 30,
-      estimated_monthly_bill: estimatedBill,
-      highest_consuming_appliance: highest?.name,
-      average_monthly_bill: billForecast?.average_monthly_bill ?? null,
-      monthly_trend: billForecast?.monthly_trend??null,
-      predicted_next_month_bill: billForecast?.predicted_next_month_bill ?? null,
-    }}
-  />
-</section>
-    </div>
-  );
-}
 
-function SavingsPage({ estimatedBill }) {
-  const savingPercent = 10;
-  const potentialSavings = (estimatedBill * savingPercent) / 100;
-  const optimizedBill = estimatedBill - potentialSavings;
-
-  return (
-    <div className="dashboard-content">
+      {/* AI ENERGY ASSISTANT */}
       <section className="panel">
-        <div className="panel-heading">
-          <div>
-            <h3>Savings Tracker</h3>
-            <p>Explore a sample energy-saving scenario.</p>
-          </div>
-        </div>
-
-        <div className="stats-grid">
-          <StatCard title="Current Estimated Bill" value={`₹${estimatedBill.toFixed(0)}`} detail="Based on entered appliance usage" icon="₹" />
-          <StatCard title="Potential Savings" value={`₹${potentialSavings.toFixed(0)}`} detail="Illustrative 10% reduction" icon="↘" />
-          <StatCard title="Optimized Bill" value={`₹${optimizedBill.toFixed(0)}`} detail="Estimated after reduction" icon="⚡" />
-          <StatCard title="Annual Potential Savings" value={`₹${(potentialSavings * 12).toFixed(0)}`} detail="If the same saving continues" icon="▦" />
-        </div>
-
-        <p>
-          Savings are illustrative estimates, not verified reductions.
-          Actual savings depend on your usage and electricity tariff.
-        </p>
+        <EnergyAssistant
+          energyContext={{
+            monthly_consumption_kwh: totalDailyUnits * 30,
+            estimated_monthly_bill: estimatedBill,
+            highest_consuming_appliance: highest?.name,
+            average_monthly_bill: billForecast?.average_monthly_bill ?? null,
+            monthly_trend: billForecast?.monthly_trend ?? null,
+            predicted_next_month_bill: billForecast?.predicted_next_month_bill ?? null,
+          }}
+        />
       </section>
     </div>
   );

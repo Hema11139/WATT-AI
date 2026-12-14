@@ -8,7 +8,7 @@ import {
   Save
 } from "lucide-react";
 
-const API_URL = "http://watt-ai-backend.onrender.com/api/savings";
+const API_URL = "https://watt-ai-backend.onrender.com/api/savings";
 
 export default function SavingsTracker() {
   const [unitsSaved, setUnitsSaved] = useState(10);

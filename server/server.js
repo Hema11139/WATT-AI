@@ -34,7 +34,7 @@ const limiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false
 });
-
+app.use(express.json({ limit: "1mb" }));
 app.use("/api", limiter);
 app.use((req, res, next) => {
   console.log("INCOMING REQUEST:", req.method, req.originalUrl);

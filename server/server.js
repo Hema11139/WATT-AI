@@ -11,10 +11,18 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Security configuration
+
 app.use(helmet());
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://watt-ai-frontend.onrender.com"
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173"
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json({ limit: "1mb" }));

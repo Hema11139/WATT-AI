@@ -17,10 +17,25 @@ async function callAI(endpoint, data) {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.detail || "AI service request failed");
+      throw new Error(
+        result.detail || result.message || "AI service request failed"
+      );
     }
 
+    // Preserve success while extracting the actual AI result.
+    if (result.data && typeof result.data === "object") {
+      return {
+        ...result.data,
+        success: result.success,
+        service: result.service,
+        module: result.module,
+        timestamp: result.timestamp,
+      };
+    }
+
+    // Backward compatibility with the older API.
     return result;
+
   } catch (error) {
     console.error("WATT AI Service Error:", error);
     throw error;
